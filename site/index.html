@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Paraguay, píxel a píxel: del bosque al campo, 2001–2024</title>
+<meta name="description" content="Cada píxel que era bosque en 2000 y hoy es cultivo o pastizal, pintado con el año en que perdió su cobertura arbórea (2001–2024).">
+<meta property="og:title" content="Paraguay, píxel a píxel: del bosque al campo, 2001–2024">
+<meta property="og:description" content="El año en que cada píxel de bosque pasó a ser campo, 2001–2024. #30DayMapChallenge 2026 · Día 29: Raster">
+<meta property="og:image" content="screenshot.png">
+<link rel="stylesheet" href="vendor/maplibre-gl/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 4'%3E%3Crect width='2' height='2' fill='%232e5a3c'/%3E%3Crect x='2' width='2' height='2' fill='%23e16462'/%3E%3Crect y='2' width='2' height='2' fill='%23fca636'/%3E%3Crect x='2' y='2' width='2' height='2' fill='%236a00a8'/%3E%3C/svg%3E">
+</head>
+<body>
+<div id="map" role="application" aria-label="Mapa"></div>
+
+<header class="card head">
+  <div class="head-top">
+    <p class="kicker">#30DayMapChallenge 2026 · <span data-i18n="day">Día 29 · Raster</span></p>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" data-lang="es" aria-pressed="true">ES</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+  <h1 data-i18n="title">Paraguay, píxel a píxel: del bosque al campo, 2001–2024</h1>
+  <p class="lede" data-i18n="lede"></p>
+
+  <div class="ramp" aria-hidden="true"><div id="ramp-bar"></div><span>2001</span><span id="ramp-note"></span><span>2024</span></div>
+  <div class="keys" id="keys"></div>
+
+  <div class="slider">
+    <button type="button" id="play" class="play" aria-label="Reproducir">▶</button>
+    <label for="year" class="sr" data-i18n="slider_label">Año</label>
+    <input type="range" id="year" min="2000" max="2024" step="1" value="2024">
+    <output id="year-out" for="year">2024</output>
+  </div>
+  <p class="hint" id="year-hint"></p>
+
+  <div class="zones" role="radiogroup" aria-label="Zona">
+    <button type="button" role="radio" data-zone="pais" aria-checked="true" data-i18n="z_pais">Paraguay</button>
+    <button type="button" role="radio" data-zone="oriental" aria-checked="false" data-i18n="z_oriental">Región Oriental</button>
+    <button type="button" role="radio" data-zone="chaco" aria-checked="false" data-i18n="z_chaco">Chaco</button>
+    <button type="button" role="radio" data-zone="yguazu" aria-checked="false" data-i18n="z_yguazu">Yguazú</button>
+  </div>
+</header>
+
+<section class="card chart" aria-live="polite">
+  <h2 id="chart-title"></h2>
+  <p class="chart-val" id="chart-val"></p>
+  <svg id="chart" viewBox="0 0 300 96" role="img"></svg>
+</section>
+
+<div id="probe" class="probe" hidden></div>
+
+<footer class="foot">
+  <button type="button" id="open-notes" class="linkish" data-i18n="notes_btn">Notas y fuentes</button>
+  <span class="series"><span data-i18n="series">Paraguay en el #30DayMapChallenge:</span>
+    <a href="https://shinyanakashima.github.io/30daymapchallenge-2026day9-campo-ciudad/" data-i18n="day9">Día 9 · Yguazú</a> ·
+    <a href="https://shinyanakashima.github.io/30daymapchallenge-2026day26-cuencas/" data-i18n="day26">Día 26 · Cuencas</a></span>
+</footer>
+
+<dialog id="notes">
+  <form method="dialog"><button class="close" aria-label="Cerrar">×</button></form>
+  <div id="notes-body"></div>
+</dialog>
+
+<script src="vendor/maplibre-gl/maplibre-gl.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
